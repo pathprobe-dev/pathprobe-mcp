@@ -1,8 +1,8 @@
 # PathProbe Pro: network path testing with a local MCP server (docs and config examples)
 
-> Command-line network test tool for Windows, Linux and Raspberry Pi, with a built-in local stdio MCP server (`pathprobe mcp`, 8 tools + `--read-only` mode) for AI agents. Free tier that never expires, a 72-hour free Pro trial on computers with no license (no email, no card), then standalone PathProbe Pro at $9.99 USD one-time (1 license = 1 computer, non-transferable).
+> Command-line network test tool for Windows, Linux and Raspberry Pi, with a built-in local stdio MCP server (`pathprobe mcp`, 30 tools + `--read-only` mode) for AI agents. Free tier that never expires, a 72-hour free Pro trial on computers with no license (no email, no card), then standalone PathProbe Pro at $9.99 USD one-time (1 license = 1 computer, non-transferable).
 
-**This repository has documentation and config examples only. PathProbe is commercial, closed-source software; no source code is published here.** Download PathProbe 1.4.0 from https://getpathprobe.com/#download or the direct links below.
+**This repository has documentation and config examples only. PathProbe is commercial, closed-source software; no source code is published here.** Download PathProbe 1.5.0 from https://getpathprobe.com/#download or the direct links below.
 
 <p align="center"><img src="assets/pathprobe-logo-400.png" alt="PathProbe logo" width="160"></p>
 
@@ -25,23 +25,23 @@ PathProbe is command-line only (no GUI). The MCP server is local stdio only: no 
 - **Diagnose: [Lossight](https://github.com/pathprobe-dev/lossight-mcp).** Explain a `.pcap` / `.pcapng` capture in plain language, with frame-level evidence behind each finding.
 - **Fix: [JackedIN](https://github.com/pathprobe-dev/jackedin-mcp).** Work on the devices themselves over SSH, Telnet and serial consoles, with human approval before config changes in MCP sessions.
 
-## Downloads (v1.4.0)
+## Downloads (v1.5.0)
 
-| Platform | Direct download |
-|---|---|
-| Windows 10/11 x64 (portable zip) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/PathProbe-1.4.0-windows-amd64.zip |
-| Linux x86_64 (portable `.tar.gz`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe-1.4.0-linux-amd64.tar.gz |
-| Linux arm64 / Raspberry Pi (portable `.tar.gz`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe-1.4.0-linux-arm64.tar.gz |
-| Ubuntu / Debian x86_64 (`.deb`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe_1.4.0_amd64.deb |
-| Linux arm64 / Raspberry Pi (`.deb`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe_1.4.0_arm64.deb |
-| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/SHA256SUMS |
-| Signature (`SHA256SUMS.sig`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/SHA256SUMS.sig |
+| Platform | Direct download | SHA-256 |
+|---|---|---|
+| Windows 10/11 x64 (signed binary) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-windows-amd64.exe | `e46685f91206cda1315e5e5c69d35e160ec005c4d13b4d88c09123681c8e1243` |
+| Linux x86_64 · Ubuntu / Debian | https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-linux-amd64 | `964b18d6cbdd7da0daf8b2b7187c3b25ffa363fd72394b6d2cd23cf0f8873933` |
+| Linux arm64 · Raspberry Pi | https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-linux-arm64 | `200e364bb14417a9373598be93eea2e20eee24e65b70954a945c9a169f1bb8e1` |
+| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/SHA256SUMS | — |
+| Ed25519 Signature (`SHA256SUMS.sig`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/SHA256SUMS.sig | — |
+| Verification guide (`VERIFY.md`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/VERIFY.md | — |
+| Release notes (`RELEASE_NOTES.md`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/RELEASE_NOTES.md | — |
 
 Verify every download against `SHA256SUMS`. No macOS build.
 
 ## Quickstart
 
-1. Install PathProbe 1.4.0 (see [llms-install.md](llms-install.md)). For portable Linux archives, keep `pathprobe.integrity` in the same directory as `pathprobe`.
+1. Install PathProbe 1.5.0 (see [llms-install.md](llms-install.md)). For portable Linux archives, keep `pathprobe.integrity` in the same directory as `pathprobe`.
 2. Make sure standalone **PathProbe Pro** (or the automatic 72-hour free Pro trial on a computer with no license) is active. **Free** and **Lab Bundle ($24.99)** do **not** include MCP; without Pro, `pathprobe mcp` prints `pathprobe mcp is a Pro feature` and exits.
 3. Add the MCP server to your client with the **full absolute path** to the binary (ready-to-use files are in [examples/](examples/)). Optionally pass `--read-only` (or `PATHPROBE_MCP_READ_ONLY=1`) to hide active tools.
 4. Restart the client and call `interfaces` with `{}` to verify.
@@ -98,11 +98,11 @@ Verify every download against `SHA256SUMS`. No macOS build.
 
 ### Read-only mode (`--read-only`)
 
-Every tool in PathProbe 1.4.0 is annotated as `read-only` or `active` in `tools/list`. To restrict an agent to non-active diagnostics only (hiding `scan` and `dhcp_run`), start the server with `"args": ["mcp", "--read-only"]` or set `"env": { "PATHPROBE_MCP_READ_ONLY": "1" }`.
+Every tool in PathProbe 1.5.0 is annotated as `read-only` or `active` in `tools/list`. To restrict an agent to non-active diagnostics only (hiding `scan` and `dhcp_run`), start the server with `"args": ["mcp", "--read-only"]` or set `"env": { "PATHPROBE_MCP_READ_ONLY": "1" }`.
 
-## MCP tools (PathProbe 1.4.0)
+## MCP tools (PathProbe 1.5.0)
 
-`pathprobe mcp` in PathProbe 1.4.0 exposes **8 tools**. Each result is an MCP text content item holding JSON (`pathprobe.v1`). If `iface` is omitted and more than one non-loopback interface exists, the tool returns an error such as `multiple interfaces detected (...); choose one`, so pass `iface` on multi-NIC machines. Examples use the documentation interface name `lab0` and RFC 5737 documentation IPs.
+`pathprobe mcp` in PathProbe 1.5.0 exposes **30 tools**. Each result is an MCP text content item holding JSON (`pathprobe.v1`). If `iface` is omitted and more than one non-loopback interface exists, the tool returns an error such as `multiple interfaces detected (...); choose one`, so pass `iface` on multi-NIC machines. Examples use the documentation interface name `lab0` and RFC 5737 documentation IPs.
 
 ### 1. `interfaces` (read-only)
 - **What it does:** Lists network interfaces (`pathprobe interfaces --json`).
@@ -169,6 +169,23 @@ Every tool in PathProbe 1.4.0 is annotated as `read-only` or `active` in `tools/
 - **Example:** `{"target": "203.0.113.9", "iface": "lab0", "duration": "30s", "interval": "2s"}`
 
 If `scan` or `dhcp_run` is called without `authorized: true`, the tool returns an error: `This tool needs authorized=true, the same confirmation as --i-am-authorized.`
+
+
+### 9. `throughput` (active; built-in TCP/UDP iperf client)
+
+Runs a TCP or UDP throughput test against a PathProbe throughput server with no external `iperf3` binary. Supports `host`, `port` (default `9876`), `duration`, `parallel` (`-P`), `reverse` (`-R`), `udp` (`-u` with jitter and packet loss), `bitrate` (`-b`), and `verbose`. Returns `pathprobe.v1` JSON.
+
+### 10. `throughput_server` (active; built-in TCP/UDP iperf server)
+
+Starts a bounded built-in PathProbe TCP/UDP throughput server (`bind`, `port`, `timeout`, `verbose`) for cross-host testing without installing `iperf3`.
+
+### 11. `tap_status` (read-only; Ubuntu dual-NIC & Raspberry Pi inline tap)
+
+Returns read-only `pathprobe.v1` JSON for the Linux inline pass-through tap bridge (`br-tap`): bridge existence/up state, member wired NICs (auto-detected on Ubuntu dual-NIC hosts or Raspberry Pi `eth1`/`eth2`, skipping Wi-Fi and management/default-route interfaces), and active netem impairment. On Windows, cleanly reports that inline tap is Linux-only.
+
+### 12–30. Capture analysis, rules, profiles & policy tools
+
+PathProbe Pro 1.5.0 also exposes 19 additional built-in tools over `pathprobe mcp`: `capture_summary`, `capture_findings`, `capture_vantage`, `capture_udp_gaps`, `capture_jitter`, `capture_dhcp`, `capture_binding_segments`, `capture_crypto`, `capture_scans`, `capture_throughput`, `capture_compare`, `find_packets`, `capture_ntp`, `capture_interop`, `mac_vendor_lookup`, `rules_status`, `list_modules`, `run_profile`, and `check_policy`.
 
 ## Safety
 

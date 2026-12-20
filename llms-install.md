@@ -1,26 +1,26 @@
-# PathProbe 1.4.0: install notes for agents (llms-install.md)
+# PathProbe 1.5.0: install notes for agents (llms-install.md)
 
-PathProbe is a closed-source, command-line network test tool with a built-in stdio MCP server (`pathprobe mcp`, 8 tools + `--read-only` mode). The Free tier never expires. A computer with no license gets a 72-hour free Pro trial (no email, no card). After the trial, standalone **PathProbe Pro ($9.99 USD one-time, 1 license = 1 computer)** unlocks `pathprobe mcp` at https://getpathprobe.com/#pricing. **Free** and **Lab Bundle ($24.99)** do **not** include MCP.
+PathProbe is a closed-source, command-line network test tool with a built-in stdio MCP server (`pathprobe mcp`, 30 tools + `--read-only` mode). The Free tier never expires. A computer with no license gets a 72-hour free Pro trial (no email, no card). After the trial, standalone **PathProbe Pro ($9.99 USD one-time, 1 license = 1 computer)** unlocks `pathprobe mcp` at https://getpathprobe.com/#pricing. **Free** and **Lab Bundle ($24.99)** do **not** include MCP.
 
-## 1. Download PathProbe 1.4.0
+## 1. Download PathProbe 1.5.0
 
 Direct verified download links:
 
-| Platform | Direct download |
-|---|---|
-| Windows 10/11 x64 (portable zip) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/PathProbe-1.4.0-windows-amd64.zip |
-| Linux x86_64 (portable `.tar.gz`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe-1.4.0-linux-amd64.tar.gz |
-| Linux arm64 / Raspberry Pi (portable `.tar.gz`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe-1.4.0-linux-arm64.tar.gz |
-| Ubuntu / Debian x86_64 (`.deb`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe_1.4.0_amd64.deb |
-| Linux arm64 / Raspberry Pi (`.deb`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe_1.4.0_arm64.deb |
-| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/SHA256SUMS |
-| Signature (`SHA256SUMS.sig`) | https://downloads.getpathprobe.com/pathprobe/v1.4.0/SHA256SUMS.sig |
+| Platform | Direct download | SHA-256 |
+|---|---|---|
+| Windows 10/11 x64 (signed binary) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-windows-amd64.exe | `e46685f91206cda1315e5e5c69d35e160ec005c4d13b4d88c09123681c8e1243` |
+| Linux x86_64 · Ubuntu / Debian | https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-linux-amd64 | `964b18d6cbdd7da0daf8b2b7187c3b25ffa363fd72394b6d2cd23cf0f8873933` |
+| Linux arm64 · Raspberry Pi | https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-linux-arm64 | `200e364bb14417a9373598be93eea2e20eee24e65b70954a945c9a169f1bb8e1` |
+| Checksums (`SHA256SUMS`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/SHA256SUMS | — |
+| Ed25519 Signature (`SHA256SUMS.sig`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/SHA256SUMS.sig | — |
+| Verification guide (`VERIFY.md`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/VERIFY.md | — |
+| Release notes (`RELEASE_NOTES.md`) | https://downloads.getpathprobe.com/pathprobe/v1.5.0/RELEASE_NOTES.md | — |
 
 Linux download & verify example:
 
 ```bash
-curl -fLO https://downloads.getpathprobe.com/pathprobe/v1.4.0/pathprobe-1.4.0-linux-amd64.tar.gz
-curl -fLO https://downloads.getpathprobe.com/pathprobe/v1.4.0/SHA256SUMS
+curl -fLO https://downloads.getpathprobe.com/pathprobe/v1.5.0/pathprobe-1.4.0-linux-amd64.tar.gz
+curl -fLO https://downloads.getpathprobe.com/pathprobe/v1.5.0/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 tar xzf pathprobe-1.4.0-linux-amd64.tar.gz
 ```
@@ -30,8 +30,8 @@ Portable Linux archives: **keep `pathprobe.integrity` in the same directory as `
 Windows PowerShell download & verify example:
 
 ```powershell
-Invoke-WebRequest -Uri https://downloads.getpathprobe.com/pathprobe/v1.4.0/PathProbe-1.4.0-windows-amd64.zip -OutFile PathProbe-1.4.0-windows-amd64.zip
-Invoke-WebRequest -Uri https://downloads.getpathprobe.com/pathprobe/v1.4.0/SHA256SUMS -OutFile SHA256SUMS
+Invoke-WebRequest -Uri https://downloads.getpathprobe.com/pathprobe/v1.5.0/PathProbe-1.4.0-windows-amd64.zip -OutFile PathProbe-1.4.0-windows-amd64.zip
+Invoke-WebRequest -Uri https://downloads.getpathprobe.com/pathprobe/v1.5.0/SHA256SUMS -OutFile SHA256SUMS
 Get-FileHash .\PathProbe-1.4.0-windows-amd64.zip -Algorithm SHA256
 ```
 
