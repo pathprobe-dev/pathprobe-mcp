@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "pathprobe": {
+      "type": "stdio",
+      "command": "/full/absolute/path/to/pathprobe",
+      "args": ["mcp"]
+    }
+  }
+}

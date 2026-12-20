@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pathprobe": {
+      "command": "/full/absolute/path/to/pathprobe",
+      "args": ["mcp"]
+    }
+  }
+}
