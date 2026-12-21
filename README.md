@@ -4,6 +4,8 @@
 
 **This repository has documentation and config examples only. PathProbe is commercial, closed-source software; no source code is published here.** Download PathProbe 1.5.0 from https://getpathprobe.com/#download or the direct links below.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pathprobe-dev-pathprobe-mcp-77371ac7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pathprobe-dev-pathprobe-mcp-77371ac7)
+
 <p align="center"><img src="assets/pathprobe-logo-400.png" alt="PathProbe logo" width="160"></p>
 
 - Product page, pricing and downloads: https://getpathprobe.com/
