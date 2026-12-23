@@ -100,6 +100,14 @@ Verify every download against `SHA256SUMS`. No macOS build.
 
 Every tool in PathProbe 1.5.0 is annotated as `read-only` or `active` in `tools/list`. To restrict an agent to non-active diagnostics only (hiding `scan` and `dhcp_run`), start the server with `"args": ["mcp", "--read-only"]` or set `"env": { "PATHPROBE_MCP_READ_ONLY": "1" }`.
 
+### MCP bundles (.mcpb)
+
+For MCP clients and registries that install MCP Bundle (`.mcpb`) packages, PathProbe 1.5.0 is also published as one bundle per platform on the [v1.5.0 release](https://github.com/pathprobe-dev/pathprobe-mcp/releases/tag/v1.5.0). Each bundle holds a `manifest.json` and the unmodified PathProbe 1.5.0 binary for that platform (same SHA-256 as the direct downloads above). No source code is included. `pathprobe mcp` still needs standalone PathProbe Pro (or the 72-hour Pro trial).
+
+- Windows 10/11 x64: https://github.com/pathprobe-dev/pathprobe-mcp/releases/download/v1.5.0/pathprobe-mcp-1.5.0-windows-amd64.mcpb (SHA-256 `0a2fc37d0645992cfa7b584f2960f00a8b3611607044a85acbb4de145ae4ffc1`)
+- Linux x86_64: https://github.com/pathprobe-dev/pathprobe-mcp/releases/download/v1.5.0/pathprobe-mcp-1.5.0-linux-amd64.mcpb (SHA-256 `da1200946aaa474d555e7117cdc912e2e81ac9c90a5b2b1115dbf1d97e2845c4`)
+- Linux arm64 / Raspberry Pi OS 64-bit: https://github.com/pathprobe-dev/pathprobe-mcp/releases/download/v1.5.0/pathprobe-mcp-1.5.0-linux-arm64.mcpb (SHA-256 `bb007554c32f538a078664be3ada81d20dfa43fec9fa126cd6c74cb99c2d7d75`)
+
 ## MCP tools (PathProbe 1.5.0)
 
 `pathprobe mcp` in PathProbe 1.5.0 exposes **30 tools**. Each result is an MCP text content item holding JSON (`pathprobe.v1`). If `iface` is omitted and more than one non-loopback interface exists, the tool returns an error such as `multiple interfaces detected (...); choose one`, so pass `iface` on multi-NIC machines. Examples use the documentation interface name `lab0` and RFC 5737 documentation IPs.
